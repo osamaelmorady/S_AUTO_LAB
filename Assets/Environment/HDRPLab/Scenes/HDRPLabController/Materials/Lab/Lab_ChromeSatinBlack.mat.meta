@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: aabd64e4318f50b4c89e90c38d42759e
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 185778
+  packageName: HDRPLabCar Free
+  packageVersion: 2.0.0
+  assetPath: Assets/HDRPLab/Scenes/HDRPLabController/Materials/Lab/Lab_ChromeSatinBlack.mat
+  uploadId: 979722

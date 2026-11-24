@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: ce9261bb9e2ce844b929e2e38a66611b
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 185778
+  packageName: HDRPLabCar Free
+  packageVersion: 2.0.0
+  assetPath: Assets/HDRPLab/Scenes/HDRPLabController/Materials/LabEnv/Lab_Concrete_Ceil.mat
+  uploadId: 979722

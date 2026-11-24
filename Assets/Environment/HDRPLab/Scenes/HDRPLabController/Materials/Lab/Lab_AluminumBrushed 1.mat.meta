@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: d5afae5723b08c843ab00cd60e57d889
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 185778
+  packageName: HDRPLabCar Free
+  packageVersion: 2.0.0
+  assetPath: Assets/HDRPLab/Scenes/HDRPLabController/Materials/Lab/Lab_AluminumBrushed
+    1.mat
+  uploadId: 979722

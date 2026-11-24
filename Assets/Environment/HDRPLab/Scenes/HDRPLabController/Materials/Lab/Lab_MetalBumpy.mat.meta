@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 0e5d2862605cfa4409fec86428a0da08
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 185778
+  packageName: HDRPLabCar Free
+  packageVersion: 2.0.0
+  assetPath: Assets/HDRPLab/Scenes/HDRPLabController/Materials/Lab/Lab_MetalBumpy.mat
+  uploadId: 979722

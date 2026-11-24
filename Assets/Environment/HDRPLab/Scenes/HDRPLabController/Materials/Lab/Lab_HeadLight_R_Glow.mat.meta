@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: ec158d03b6d7cb34eb42706814eb17e6
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 185778
+  packageName: HDRPLabCar Free
+  packageVersion: 2.0.0
+  assetPath: Assets/HDRPLab/Scenes/HDRPLabController/Materials/Lab/Lab_HeadLight_R_Glow.mat
+  uploadId: 979722

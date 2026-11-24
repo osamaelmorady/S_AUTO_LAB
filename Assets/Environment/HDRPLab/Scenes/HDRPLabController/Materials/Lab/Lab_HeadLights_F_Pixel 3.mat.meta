@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 508f807cf0fab2947a26238ecae3d250
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 185778
+  packageName: HDRPLabCar Free
+  packageVersion: 2.0.0
+  assetPath: Assets/HDRPLab/Scenes/HDRPLabController/Materials/Lab/Lab_HeadLights_F_Pixel
+    3.mat
+  uploadId: 979722

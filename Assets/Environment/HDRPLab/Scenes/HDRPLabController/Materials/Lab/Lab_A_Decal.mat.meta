@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: c93f72a2ef1ae0b47b1265e9a5b1caca
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 185778
+  packageName: HDRPLabCar Free
+  packageVersion: 2.0.0
+  assetPath: Assets/HDRPLab/Scenes/HDRPLabController/Materials/Lab/Lab_A_Decal.mat
+  uploadId: 979722

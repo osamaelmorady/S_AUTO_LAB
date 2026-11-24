@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 050041cc2d0b26e439cb3bcf49005a57
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 185778
+  packageName: HDRPLabCar Free
+  packageVersion: 2.0.0
+  assetPath: Assets/HDRPLab/Scenes/HDRPLabController/Materials/LabEnv/Lab_Concrete_Glow_Red.mat
+  uploadId: 979722

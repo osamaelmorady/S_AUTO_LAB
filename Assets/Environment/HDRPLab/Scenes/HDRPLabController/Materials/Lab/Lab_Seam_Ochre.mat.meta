@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: c8e6b03e30fa05146a677f988f6820a6
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 185778
+  packageName: HDRPLabCar Free
+  packageVersion: 2.0.0
+  assetPath: Assets/HDRPLab/Scenes/HDRPLabController/Materials/Lab/Lab_Seam_Ochre.mat
+  uploadId: 979722

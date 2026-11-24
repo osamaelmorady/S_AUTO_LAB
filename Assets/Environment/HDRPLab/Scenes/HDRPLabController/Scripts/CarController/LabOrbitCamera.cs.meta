@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 65e92c23ccccbc44aa53313b5e8b0a74
+AssetOrigin:
+  serializedVersion: 1
+  productId: 185778
+  packageName: HDRPLabCar Free
+  packageVersion: 2.0.0
+  assetPath: Assets/HDRPLab/Scenes/HDRPLabController/Scripts/CarController/LabOrbitCamera.cs
+  uploadId: 979722

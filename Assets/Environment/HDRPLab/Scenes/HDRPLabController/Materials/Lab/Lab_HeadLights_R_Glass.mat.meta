@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: af94b92516e7c7f49b13402b63dfa1e5
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 185778
+  packageName: HDRPLabCar Free
+  packageVersion: 2.0.0
+  assetPath: Assets/HDRPLab/Scenes/HDRPLabController/Materials/Lab/Lab_HeadLights_R_Glass.mat
+  uploadId: 979722

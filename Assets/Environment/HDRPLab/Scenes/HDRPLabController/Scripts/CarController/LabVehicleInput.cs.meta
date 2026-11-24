@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: d69e96e2b1a9d36478138c36f85c607b
+AssetOrigin:
+  serializedVersion: 1
+  productId: 185778
+  packageName: HDRPLabCar Free
+  packageVersion: 2.0.0
+  assetPath: Assets/HDRPLab/Scenes/HDRPLabController/Scripts/CarController/LabVehicleInput.cs
+  uploadId: 979722

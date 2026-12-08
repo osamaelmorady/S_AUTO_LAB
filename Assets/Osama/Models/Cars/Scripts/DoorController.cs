@@ -8,17 +8,26 @@ public class DoorController : MonoBehaviour
     public float openAngle = 65f;
 
     [Header("Door Speed")]
-    public float rotationSpeed = 65f; // Degrees per second
+    public float rotationSpeed = 65f;
 
     [Header("Door Sounds")]
     public AudioSource audioSource;
     public AudioClip openSound;
     public AudioClip closeSound;
 
+    [Header("Sound Start Delay (Milliseconds)")]
+    [Range(0, 1000000)]
+    public int OpenSoundStartDelay = 0;
+
+    [Range(0, 1000000)]
+    public int CloseSoundStartDelay = 0;
+
     private bool isOpen = false;
     private Quaternion closedRotation;
     private Quaternion openRotation;
+
     private Coroutine doorCoroutine;
+    private Coroutine soundCoroutine;
 
     void Start()
     {
@@ -33,20 +42,44 @@ public class DoorController : MonoBehaviour
         if (doorCoroutine != null)
             StopCoroutine(doorCoroutine);
 
+        if (soundCoroutine != null)
+            StopCoroutine(soundCoroutine);
+
         if (isOpen)
         {
-            if (openSound != null)
-                audioSource.PlayOneShot(openSound);
-
+            // Open door movement starts immediately
             doorCoroutine = StartCoroutine(RotateDoor(openRotation));
+
+            // Open sound has its own delay
+            if (openSound != null)
+            {
+                soundCoroutine = StartCoroutine(
+                    PlaySoundWithDelay(openSound, OpenSoundStartDelay)
+                );
+            }
         }
         else
         {
-            if (closeSound != null)
-                audioSource.PlayOneShot(closeSound);
-
+            // Close door movement starts immediately
             doorCoroutine = StartCoroutine(RotateDoor(closedRotation));
+
+            // Close sound has its own delay
+            if (closeSound != null)
+            {
+                soundCoroutine = StartCoroutine(
+                    PlaySoundWithDelay(closeSound, CloseSoundStartDelay)
+                );
+            }
         }
+    }
+
+    IEnumerator PlaySoundWithDelay(AudioClip clip, int delayMilliseconds)
+    {
+        yield return new WaitForSeconds(delayMilliseconds / 1000f);
+
+        audioSource.PlayOneShot(clip);
+
+        soundCoroutine = null;
     }
 
     IEnumerator RotateDoor(Quaternion targetRotation)

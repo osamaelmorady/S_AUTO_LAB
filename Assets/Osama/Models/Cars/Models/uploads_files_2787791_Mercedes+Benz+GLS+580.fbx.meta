@@ -3,7 +3,12 @@ guid: 5e443fb9be2e6c94fa1cc159b58a24fb
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: WindowsTint
+    second: {fileID: 2100000, guid: 0d910be0439b0f2458844b6fe458d67a, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

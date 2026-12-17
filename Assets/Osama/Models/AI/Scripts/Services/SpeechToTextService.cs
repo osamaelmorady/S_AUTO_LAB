@@ -55,7 +55,9 @@ namespace AIAssistant
 
             if (!TryEncode(clip, out byte[] wav, out string error))
             {
-                onError?.Invoke(error);
+                // error == null: the clip holds no usable speech (too short or silent). That is not a failure.
+                if (error == null) onSuccess?.Invoke(string.Empty);
+                else onError?.Invoke(error);
                 yield break;
             }
             if (saveDebugWav) SaveDebugWav(wav);
@@ -102,13 +104,14 @@ namespace AIAssistant
             WavUtility.AudioStats stats = WavUtility.Analyze(samples, clip.frequency);
             if (stats.DurationSeconds < minDurationSeconds)
             {
-                error = $"Recording is empty or too short ({stats.DurationSeconds:0.00} s). Speak for at least {minDurationSeconds:0.0} s.";
-                return false;
+                Debug.Log($"[STT] Recording too short ({stats.DurationSeconds:0.00} s); nothing to transcribe.", this);
+                return false; // error stays null: no speech
             }
             if (stats.Rms < minRms)
             {
-                error = $"Recording seems silent (RMS {stats.Rms:0.0000}). Check the microphone device and input level.";
-                return false;
+                Debug.Log($"[STT] Recording is silent (RMS {stats.Rms:0.0000}); nothing to transcribe. " +
+                          "If you did speak, check the microphone device and input level.", this);
+                return false; // error stays null: no speech
             }
 
             int rate = clip.frequency;
@@ -160,13 +163,7 @@ namespace AIAssistant
                 return false;
             }
 
-            if (string.IsNullOrWhiteSpace(text))
-            {
-                error = "No speech was recognized in the recording.";
-                return false;
-            }
-
-            text = text.Trim();
+            text = string.IsNullOrWhiteSpace(text) ? string.Empty : text.Trim(); // empty = no speech recognized
             return true;
         }
 

@@ -99,8 +99,9 @@ namespace AIAssistant
 
             if (capturedSamples <= 0)
             {
+                // Stopped before any sample arrived: nothing was said. Not an error (error stays null).
                 Destroy(raw);
-                error = "Recording failed: no audio captured.";
+                Debug.Log("[Mic] Nothing captured.", this);
                 return null;
             }
 

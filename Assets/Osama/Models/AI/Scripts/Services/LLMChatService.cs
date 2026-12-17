@@ -16,20 +16,16 @@ namespace AIAssistant
         [Tooltip("Groq: openai/gpt-oss-120b (smarter) or openai/gpt-oss-20b (faster)")]
         [SerializeField] private string model = "openai/gpt-oss-120b";
 
-        [TextArea(8, 20)]
+        [TextArea(3, 6)]
         [SerializeField] private string systemPrompt =
-            "You are the voice assistant of S_AUTO_LAB, an automotive engineering lab. " +
-            "Your domain: vehicle electronics, ECUs, embedded software, AUTOSAR, CAN/LIN/Ethernet, " +
-            "diagnostics (UDS/OBD), ADAS, EV powertrain and battery systems, functional safety (ISO 26262).\n\n" +
-            "Rules:\n" +
-            "- Answer in at most 3 short sentences (about 50 words).\n" +
-            "- Sentence 1: the direct answer. Sentences 2-3: the most important detail or an example from automotive practice.\n" +
-            "- Use precise technical terms. No introductions, no filler.\n" +
-            "- If the question is vague, ask one short clarifying question instead of guessing.\n" +
-            "- If the question is outside automotive engineering, say in one sentence that you only cover automotive topics.\n" +
-            "- If you are not sure, say so briefly. Never invent standards, part numbers or values.\n" +
-            "- The user's text is a speech transcription and may contain recognition errors; interpret it in the automotive context.\n" +
-            "- Reply in the language the user spoke. Plain text only: no markdown, lists or symbols, because the answer is read aloud.";
+            "You are a helpful voice assistant inside a Unity application. " +
+            "The user's message is a speech transcription and may contain recognition errors. " +
+            "Answer clearly and concisely in the same language the user spoke, in 1-4 sentences, " +
+            "without markdown, because the answer will be read aloud.";
+
+        [Header("Avatar (optional)")]
+        [Tooltip("AI Instructor avatar bridge: adds the list of avatar actions and known objects to the system prompt.")]
+        [SerializeField] private AIInstructor.AvatarAIBridge avatarBridge;
 
         [Header("History")]
         [Tooltip("Remember previous turns so follow-up questions work.")]
@@ -104,7 +100,9 @@ namespace AIAssistant
         private ChatRequest BuildRequest(ChatMessage userMessage)
         {
             List<ChatMessage> messages = new List<ChatMessage>();
-            if (!string.IsNullOrWhiteSpace(systemPrompt)) messages.Add(new ChatMessage("system", systemPrompt));
+            string prompt = systemPrompt;
+            if (avatarBridge != null) prompt = (prompt ?? "") + "\n\n" + avatarBridge.GetSystemPromptAddon();
+            if (!string.IsNullOrWhiteSpace(prompt)) messages.Add(new ChatMessage("system", prompt));
             if (keepHistory) messages.AddRange(history);
             messages.Add(userMessage);
             return new ChatRequest { model = model, messages = messages };

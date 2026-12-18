@@ -62,6 +62,11 @@ namespace AIInstructor
             var names = new List<string>();
             if (avatar != null && avatar.targets != null) names.AddRange(avatar.targets.Names);
             sb.AppendLine("Known NAMEs: user" + (names.Count > 0 ? ", " + string.Join(", ", names) : ""));
+            foreach (var p in AvatarActionProviders.All)
+            {
+                string help = p.PromptHelp;
+                if (!string.IsNullOrEmpty(help)) sb.AppendLine(help.TrimEnd());
+            }
             sb.AppendLine("Only use NAMEs from this list. If no action is needed, do not add an <action> block.");
             sb.AppendLine("Example: Sure, I'll bring it to you. <action>[{\"action\":\"pick_up\",\"target\":\"multimeter\"},{\"action\":\"walk_to\",\"target\":\"user\"},{\"action\":\"show\",\"duration\":3}]</action>");
             return sb.ToString();
@@ -102,7 +107,8 @@ namespace AIInstructor
             foreach (var c in batch.commands)
             {
                 if (c == null || string.IsNullOrEmpty(c.action)) continue;
-                if (allowedActions.Contains(c.action.Trim().ToLowerInvariant())) ok.Add(c);
+                string an = c.action.Trim().ToLowerInvariant();
+                if (allowedActions.Contains(an) || AvatarActionProviders.Find(an) != null) ok.Add(c);
                 else Debug.LogWarning("[AvatarAIBridge] Blocked action '" + c.action + "'");
             }
             if (ok.Count == 0) return;

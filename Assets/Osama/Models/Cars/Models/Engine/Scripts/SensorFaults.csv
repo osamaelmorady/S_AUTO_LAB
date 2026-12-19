@@ -1,0 +1,8 @@
+Sensor,UnityObject,FaultCode,Description,Module,DisplayItem
+MAF,Sensor_MAF,P0102,"Mass or Volume Air Flow Sensor ""A"" Circuit Low",Engine (ECM),Air Flow (MAF)
+MAP,Sensor_MAP,P0107,Manifold Absolute Pressure/Barometric Pressure Sensor Circuit Low,Engine (ECM),Manifold Pressure (MAP)
+ECT,Sensor_ECT,P0118,Engine Coolant Temperature Sensor 1 Circuit High,Engine (ECM),Heat Status (Coolant)
+TPS,Sensor_TPS,P0122,"Throttle/Pedal Position Sensor/Switch ""A"" Circuit Low",Engine (ECM),Throttle Position (TPS)
+OIL,Sensor_OIL,P0522,"Engine Oil Pressure Sensor/Switch ""A"" Circuit Low",Engine (ECM),Oil Pressure
+BRAKE,Sensor_BRAKE,BRAKE FLUID LOW,Brake fluid level low / level sensor circuit open,Brakes (ABS/ESC),Brake Fluid Level
+PAD,Sensor_PAD,BRAKE PAD WEAR,Brake pad wear sensor circuit open,Brakes (ABS/ESC),Brake Pad Wear

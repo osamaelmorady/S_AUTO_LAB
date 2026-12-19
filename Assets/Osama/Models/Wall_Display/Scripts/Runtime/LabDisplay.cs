@@ -1111,11 +1111,12 @@ namespace AutoLab
             {
                 new DiagSystem { id = "engine", displayName = "Engine (ECM)", icon = "engine", items = new List<DiagItem>
                 {
-                    new DiagItem("Engine Oil Status", "OK - Level Normal"),
-                    new DiagItem("Oil Pressure", "3.2 bar"),
+                    // names match the DisplayItem column of Engine/Scripts/SensorFaults.csv
+                    new DiagItem("Air Flow (MAF)", "OK - 4.1 g/s"),
+                    new DiagItem("Manifold Pressure (MAP)", "OK - 34 kPa"),
                     new DiagItem("Heat Status (Coolant)", "OK - 88 \u00B0C"),
-                    new DiagItem("Misfire Detection", "None"),
-                    new DiagItem("Fuel System", "OK"),
+                    new DiagItem("Throttle Position (TPS)", "OK - 14 %"),
+                    new DiagItem("Oil Pressure", "3.2 bar"),
                 }},
                 new DiagSystem { id = "transmission", displayName = "Transmission (TCM)", icon = "transmission", items = new List<DiagItem>
                 {

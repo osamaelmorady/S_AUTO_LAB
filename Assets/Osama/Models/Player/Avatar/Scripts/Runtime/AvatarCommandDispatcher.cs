@@ -291,7 +291,13 @@ namespace AIInstructor
                 // ---------------- misc
                 case "wait": yield return new WaitForSeconds(float.IsNaN(c.duration) ? 1f : Mathf.Max(0f, c.duration)); Finish(); break;
                 case "status": Finish(ActionResult.Completed, avatar.GetStatusJson()); break;
-                default: Finish(ActionResult.Failed, "unknown action '" + c.action + "'"); break;
+                default:
+                {
+                    var provider = AvatarActionProviders.Find(action);
+                    if (provider != null) provider.Execute(c, (r, m) => Finish(r, m));
+                    else Finish(ActionResult.Failed, "unknown action '" + c.action + "'");
+                    break;
+                }
             }
 
             // Held poses report 'done' once they are reached; they stay until replaced/released.
